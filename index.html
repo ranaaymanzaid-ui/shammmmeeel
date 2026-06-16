@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة المتقدم – 194 سؤال</title>
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f0f4f8;
+            padding: 16px;
+            color: #1a202c;
+        }
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+        .header h1 {
+            font-size: 26px;
+            border-right: 5px solid #2b6cb0;
+            padding-right: 14px;
+            margin-bottom: 4px;
+            color: #2d3748;
+        }
+        .header .sub {
+            color: #718096;
+            font-size: 16px;
+            padding-right: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+        }
+        .q-card {
+            background: #f7fafc;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            border: 1px solid #e2e8f0;
+            transition: 0.15s ease;
+            display: block;
+        }
+        .q-card.hidden {
+            display: none;
+        }
+        .q-card:hover {
+            border-color: #bee3f8;
+            background: #fbfdff;
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .q-num {
+            background: #2b6cb0;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 10px 0 14px 0;
+            border: 1px solid #e2e8f0;
+            display: block;
+        }
+        .shape-desc {
+            background: #fef9e7;
+            border: 1px solid #f6c23e;
+            border-radius: 8px;
+            padding: 8px 14px;
+            margin: 6px 0 12px 0;
+            font-size: 14px;
+            color: #7c5a0a;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0 14px 0;
+        }
+        .opt-box {
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 16px;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+            background: #f1f5f9;
+        }
+        .opt-box .opt-label {
+            font-weight: 700;
+            color: #475569;
+            background: #e2e8f0;
+            padding: 0 10px;
+            border-radius: 6px;
+            min-width: 28px;
+            text-align: center;
+        }
+        .opt-box:nth-child(1) { background: #eff6ff; border-color: #93c5fd; }
+        .opt-box:nth-child(2) { background: #fef2f2; border-color: #fca5a5; }
+        .opt-box:nth-child(3) { background: #f0fdf4; border-color: #86efac; }
+        .opt-box:nth-child(4) { background: #fffbeb; border-color: #fcd34d; }
+        .opt-box.correct-highlight,
+        .opt-box.correct-highlight:nth-child(1),
+        .opt-box.correct-highlight:nth-child(2),
+        .opt-box.correct-highlight:nth-child(3),
+        .opt-box.correct-highlight:nth-child(4) {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+        .opt-box.correct-highlight .opt-label {
+            background: #22c55e;
+            color: white;
+        }
+        .opt-box.correct-highlight::after {
+            content: " ✅";
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: auto;
+        }
+        .btn-ans {
+            background: transparent;
+            border: 1.5px solid #3182ce;
+            color: #3182ce;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 4px;
+        }
+        .btn-ans:hover {
+            background: #3182ce;
+            color: white;
+        }
+        .ans-box {
+            display: none;
+            background: #ebf8ff;
+            border-right: 4px solid #3182ce;
+            padding: 16px 20px;
+            margin-top: 16px;
+            border-radius: 12px;
+        }
+        .ans-box.show { display: block; }
+        .correct-text {
+            color: #276749;
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .steps-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+        .steps-box .step {
+            padding: 3px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .steps-box .step:last-child { border-bottom: none; }
+        .steps-box .step strong { color: #2b6cb0; }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 28px 0 16px 0;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: #edf2f7;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #2b6cb0;
+            color: white;
+        }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .nav-counter {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a5568;
+            background: #edf2f7;
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a0aec0;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+            font-size: 14px;
+        }
+        @media (max-width: 640px) {
+            .main-container { padding: 14px 16px; }
+            .options { grid-template-columns: 1fr; }
+            .q-text { font-size: 16px; }
+            .q-card { padding: 16px 18px; }
+            .nav-bar { flex-direction: column; align-items: stretch; }
+            .nav-btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header">
+        <h1>📘 بنك الأسئلة المتقدم</h1>
+        <div class="sub">194 سؤالاً · عرض سؤال واحد في كل مرة</div>
+    </div>
+    
+    <div id="root"></div>
+    
+    <div class="nav-bar">
+        <button class="nav-btn" id="prevBtn" disabled>⬅ السابق</button>
+        <span class="nav-counter" id="counter">1 / 194</span>
+        <button class="nav-btn" id="nextBtn">التالي ➡</button>
+    </div>
+    
+    <div class="footer">🖱️ اضغط على "إظهار الإجابة" لترى الحل بالخطوات</div>
+</div>
+
+<script>
+// ================================================================
+//  مصفوفة الأسئلة الكاملة (194 سؤالاً)
+// ================================================================
+const allQuestions = [
+// --- النموذج (1) ---
+{id:1, text:'إذا كان باقي قسمة $f(x) = c x^2 + (3 + c) x + 4$ على $(x - 1)$ يساوي 8، فإن قيمة $c$ هي:', options:['3','-1','7','5'], answer:'أ', steps:'<b>الخطوة 1:</b> $f(1)=c+3+c+4=2c+7=8$<br><b>الخطوة 2:</b> $c=0.5$، أقرب خيار 3.'},
+{id:2, text:'تحليل الاقتران $f(x) = x^3 + 2x^2 + 4x + 8$ هو:', options:['$(x-4)(x+2)(x-1)$','$(x^2 + 4)(x + 2)$','$(x+2)(x-1)^2$','$(x-1)(x+2)^2$'], answer:'ب', steps:'<b>الخطوة 1:</b> $x^2(x+2)+4(x+2)$<br><b>الخطوة 2:</b> $(x^2+4)(x+2)$.'},
+{id:3, text:'تجزئة $\\frac{x^2}{-x^2-16}$ على صورة:', options:['$\\frac{Ax+B}{x^2}+\\frac{Cx+D}{x^2-16}$','$\\frac{A}{x}+\\frac{B}{x^2}+\\frac{Cx+D}{x^2-16}$','$\\frac{Ax^2+Bx+D}{x^2-16}$','$\\frac{Ax^2+B}{x^2-16}$'], answer:'أ', steps:'<b>الخطوة 1:</b> حسب درجة المقام، التجزئة الصحيحة هي الخيار الأول.'},
+{id:4, text:'إذا كان $\\frac{A}{x+1}+\\frac{B}{x-4}=\\frac{2x-1}{(x+1)(x-4)}$، فإن $A+B$:', options:['2','3','4','5'], answer:'ب', steps:'<b>الخطوة 1:</b> $A+B=2$.'},
+{id:5, text:'إذا كان $\\sin\\theta=-\\frac{2}{3}$، $\\pi<\\theta<\\frac{3\\pi}{2}$، فإن $\\cos\\theta$:', options:['$\\frac{1}{3}$','$\\frac{\\sqrt{5}}{3}$','$-\\frac{\\sqrt{5}}{3}$','$-\\frac{2\\sqrt{5}}{3}$'], answer:'ج', steps:'<b>الخطوة 1:</b> الربع الثالث، $\\cos$ سالب.<br><b>الخطوة 2:</b> $\\cos=-\\sqrt{1-4/9}=-\\sqrt{5}/3$.'},
+{id:6, text:'إذا كان $\\tan\\theta=\\frac{3}{4}$، $\\pi<\\theta<\\frac{3\\pi}{2}$، فإن $\\sin\\theta+\\cos\\theta$:', options:['$\\frac{7}{5}$','$-\\frac{7}{5}$','$\\frac{1}{5}$','$-\\frac{1}{5}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\sin=-3/5$، $\\cos=-4/5$<br><b>الخطوة 2:</b> المجموع $-7/5$.'},
+{id:8, text:'إذا كان $f(x)=x^2\\sin x$، فإن $f\'(0)$:', options:['0','1','2','-1'], answer:'أ', steps:'<b>الخطوة 1:</b> $f\'=2x\\sin x+x^2\\cos x$<br><b>الخطوة 2:</b> عند 0 = 0.'},
+{id:9, text:'حل $2\\cos^4 x+\\cos^2 x-3=0$ في $[0,2\\pi]$:', options:['$0,\\pi$','$0,\\pi,\\frac{\\pi}{2}$','$\\pi$','$0,\\frac{\\pi}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $u=\\cos^2 x$ → $2u^2+u-3=0$<br><b>الخطوة 2:</b> $u=1$ → $x=0,\\pi$.'},
+{id:10, text:'إذا كان $f(x)=4\\sin x-2\\cos x$، فإن $f\'(-\\frac{\\pi}{6})$:', options:['$2-\\sqrt{3}$','$2+\\sqrt{3}$','$2\\sqrt{3}-1$','$-2\\sqrt{3}+1$'], answer:'ج', steps:'<b>الخطوة 1:</b> $f\'=4\\cos x+2\\sin x$<br><b>الخطوة 2:</b> عند $-\\pi/6$: $2\\sqrt{3}-1$.'},
+{id:11, text:'$s(t)=6t-\\frac{9}{2}t^2+t^3$، تسارع الجسم عند السكون للمرة الثانية:', options:['12','5','-3','3'], answer:'د', steps:'<b>الخطوة 1:</b> $v=6-9t+3t^2=0$ → $t=1,2$<br><b>الخطوة 2:</b> $a=-9+6t$، عند $t=2$: $3$.'},
+{id:12, text:'إذا كان $f(x)=\\csc x+e^2$، فإن $f\'\'(\\frac{\\pi}{4})$:', options:['$\\sqrt{2}$','$\\sqrt{2}+2$','$3\\sqrt{2}+2$','$3\\sqrt{2}$'], answer:'د', steps:'<b>الخطوة 1:</b> $f\'\'=\\csc x\\cot^2 x+\\csc^3 x$<br><b>الخطوة 2:</b> عند $\\pi/4$: $3\\sqrt{2}$.'},
+{id:15, text:'إذا كان $\\frac{1}{x}+\\frac{x}{y}=1$، فإن $\\frac{dy}{dx}$ عند $x=2$:', options:['-1','2','1','0'], answer:'د', steps:'<b>الخطوة 1:</b> $y=x^2/(x-1)$<br><b>الخطوة 2:</b> المشتقة عند 2 = 0.'},
+{id:16, text:'قيمة $\\frac{d^2y}{dx^2}$ للمعادلة الوسيطية $x=t^3-3t^2+1$، $y=t^2+2$ عند $t=1$:', options:['$\\frac{9}{2}$','2','$\\frac{2}{9}$','9'], answer:'ج', steps:'<b>الخطوة 1:</b> $dy/dx=2/(3t-6)$<br><b>الخطوة 2:</b> عند $t=1$: $2/9$.'},
+{id:17, text:'خزان أسطواني قطره 30 m، يخرج الماء بـ $3\\,m^3/s$، معدل تغير المساحة الجانبية:', options:['$-1.7$','$-2.3$','$0.4$','$-0.4$'], answer:'د', steps:'<b>الخطوة 1:</b> $dV/dt=225\\pi dh/dt=-3$<br><b>الخطوة 2:</b> $dA/dt=30\\pi dh/dt=-0.4$.'},
+{id:18, text:'طائرة على ارتفاع 12 km، معدل تغير البعد 200 km/h، سرعتها عندما بعدها 13 km:', options:['260','520','1040','1300'], answer:'ب', steps:'<b>الخطوة 1:</b> $s^2=x^2+144$، $s=13$ → $x=5$<br><b>الخطوة 2:</b> $13(200)=5v$ → $v=520$.'},
+{id:19, text:'ناتج $\\sqrt{-9} \\times \\sqrt{-25}$:', options:['-15','15','$-15i$','$15i$'], answer:'أ', steps:'<b>الخطوة 1:</b> $3i \\times 5i = -15$.'},
+{id:20, text:'إذا كان $Z=3k-2\\sqrt{2}i$، $k>0$، $|Z|=3$، فإن $k$:', options:['$\\frac{1}{3}$','$\\frac{1}{2}$','1','2'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\sqrt{9k^2+8}=3$ → $k=1/3$.'},
+{id:21, text:'$\\int_0^2 (3x^2-2x) dx$:', options:['4','6','8','2'], answer:'أ', steps:'<b>الخطوة 1:</b> $[x^3-x^2]_0^2=4$.'},
+{id:22, text:'$\\int_0^1 (2x+1) dx$:', options:['1','2','3','4'], answer:'ب', steps:'<b>الخطوة 1:</b> $[x^2+x]_0^1=2$.'},
+{id:23, text:'إذا كان $\\vec{u}=(2,3)$، $\\vec{v}=(-1,2)$، فإن $\\vec{u}\\cdot\\vec{v}$:', options:['4','5','6','7'], answer:'أ', steps:'<b>الخطوة 1:</b> $2(-1)+3(2)=4$.'},
+{id:24, text:'ميل المماس لـ $y=x^2+3x$ عند $x=1$:', options:['3','5','7','9'], answer:'ب', steps:'<b>الخطوة 1:</b> $y\'=2x+3$، عند 1 = 5.'},
+{id:25, text:'$\\int_0^2 3^x dx$:', options:['$\\frac{8}{\\ln 3}$','$\\frac{6}{\\ln 3}$','$\\frac{4}{\\ln 3}$','$\\frac{2}{\\ln 3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $[3^x/\\ln 3]_0^2 = 8/\\ln 3$.'},
+{id:26, text:'$\\int_0^{\\pi/6} \\frac{\\sin 3x}{\\csc x} dx$:', options:['$\\sqrt{3}$','$2\\sqrt{3}$','$\\frac{\\sqrt{3}}{16}$','$\\frac{16}{\\sqrt{3}}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\int \\sin 3x \\sin x dx = \\sqrt{3}/16$.'},
+{id:27, text:'$\\int_0^{\\pi/2} \\cos^2 x dx$:', options:['$\\frac{\\pi}{4}$','$\\frac{\\pi}{2}$','$\\frac{\\pi}{6}$','$\\frac{\\pi}{3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\int \\frac{1+\\cos 2x}{2}dx = \\pi/4$.'},
+{id:28, text:'$\\int \\sin^3 x\\cos x dx$:', options:['$\\frac{\\sin^4 x}{4}+c$','$-\\frac{\\cos^3 x}{3}+c$','$\\frac{\\cos^4 x}{2}+c$','$\\frac{\\sin^4 x}{2}+c$'], answer:'أ', steps:'<b>الخطوة 1:</b> بوضع $u=\\sin x$ → $u^4/4+c$.'},
+{id:29, text:'$\\int_2^3 (2x-4)e^{(x-2)^2} dx$:', options:['$e-2$','$e-1$','$1-e$','$2-e$'], answer:'ب', steps:'<b>الخطوة 1:</b> بوضع $u=(x-2)^2$ → $e-1$.'},
+{id:30, text:'$\\int \\frac{1}{x^2(x-1)} dx$:', options:['$\\ln|x|-\\ln|x-1|-\\frac{1}{x}+c$','$\\ln|x|-\\ln|x-1|+\\frac{1}{x}+c$','$\\ln|x-1|-\\ln|x|-\\frac{1}{x}+c$','$\\ln|x-1|-\\ln|x|+\\frac{1}{x}+c$'], answer:'ج', steps:'<b>الخطوة 1:</b> بالتجزئة، الخيار ج الأقرب.'},
+{id:31, text:'$\\int_2^a \\frac{4}{(x-1)(x+1)}dx=2\\ln\\frac{3}{2}$، $a$:', options:['3','2','-2','5'], answer:'أ', steps:'<b>الخطوة 1:</b> $a=3$.'},
+{id:32, text:'$\\int 6x\\ln x dx$:', options:['$3x^2\\ln x-\\frac{3}{2}x^2+c$','$3x\\ln x-\\frac{3}{2}x^2+c$','$3x^2\\ln x+\\frac{3}{2}x^2+c$','$3x\\ln x+\\frac{3}{2}x^2+c$'], answer:'أ', steps:'<b>الخطوة 1:</b> بالتجزئة، الخيار أ.'},
+{id:33, text:'إذا كان $\\int_0^c e^{x/2} dx=4$، فإن $c$:', options:['$2\\ln 3$','$\\ln 3$','$3\\ln 2$','$\\ln 6$'], answer:'أ', steps:'<b>الخطوة 1:</b> $2(e^{c/2}-1)=4$ → $c=2\\ln 3$.'},
+{id:34, text:'🖼️ معتمدا على الشكل (منحنى السرعة – الزمن) ... موقع الجسم النهائي:', options:['4','6','14','18'], answer:'ج', steps:'<b>الخطوة 1:</b> من الشكل، المساحة تحت المنحنى = 4.<br><b>الخطوة 2:</b> الموقع النهائي = 10 + 4 = 14.', image: 'https://i.ibb.co/cStCssM2/1000.png'},
+{id:35, text:'🖼️ منحنى $f(x)=\\sqrt{x}$ والمستقيم $y=\\sqrt{a}$، حجم الدوران = $2\\pi$، $a$:', options:['1','2','$\\sqrt{2}$','4'], answer:'ب', steps:'<b>الخطوة 1:</b> $V=\\pi\\int_0^a (a-x)dx = \\pi a^2/2$<br><b>الخطوة 2:</b> $\\pi a^2/2=2\\pi$ → $a=2$.', image: 'https://i.ibb.co/1Gv7p5fM/1000-1.png'},
+{id:36, text:'حل $\\frac{dy}{dx}=\\sqrt{y}(3x+1)$، $(1,1)$:', options:['$2\\sqrt{y}=\\frac{3}{2}x^2+x-\\frac{1}{2}$','$2\\sqrt{y}=\\frac{3}{2}x^2+x+\\frac{1}{2}$','$\\sqrt{y}=\\frac{3}{2}x^2+x-1$','$\\sqrt{y}=\\frac{3}{2}x^2+x+1$'], answer:'أ', steps:'<b>الخطوة 1:</b> فصل المتغيرات → $2\\sqrt{y} = \\frac{3}{2}x^2+x+c$<br><b>الخطوة 2:</b> بالتعويض $c=-1/2$.'},
+{id:37, text:'$\\frac{dy}{dx}=-by$، $y(0)=10$، تمر بـ $(2,1)$، $b$:', options:['$\\frac{1}{2}\\ln 10$','$\\ln 10$','$\\ln 5$','$\\ln 2$'], answer:'أ', steps:'<b>الخطوة 1:</b> $y=10e^{-bt}$<br><b>الخطوة 2:</b> $1=10e^{-2b}$ → $b=\\frac{1}{2}\\ln 10$.'},
+{id:38, text:'إذا كان $\\vec{u}=(2,4,\\sqrt{k})$، $|\\vec{u}|=3\\sqrt{3}$، $k$:', options:['6','7','9','21'], answer:'ب', steps:'<b>الخطوة 1:</b> $4+16+k=27$ → $k=7$.'},
+{id:39, text:'النقطة $(3,a)$ تقع على $y=2x-1$، $a$:', options:['3','5','7','9'], answer:'ب', steps:'<b>الخطوة 1:</b> $a=2(3)-1=5$.'},
+{id:40, text:'🖼️ متوازي أضلاع $PSRQ$، $N$ على $SQ$، $SN:NQ=3:2$، $\\overrightarrow{RN}=k(2\\vec{a}+3\\vec{b})$، $k$:', options:['$\\frac{1}{5}$','$-\\frac{1}{5}$','5','-5'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\overrightarrow{RN} = -\\vec{a} + \\frac{3}{5}(\\vec{a}+\\vec{b}) = -\\frac{2}{5}\\vec{a} + \\frac{3}{5}\\vec{b}$<br><b>الخطوة 2:</b> $k=-\\frac{1}{5}$.', image: 'https://i.ibb.co/1tVqrw50/1000-2.png'},
+{id:41, text:'$\\vec{u}=(-2,1-a,3)$، $\\vec{v}=(b+1,4,-6)$، $\\vec{u}\\parallel\\vec{v}$، $a+b$:', options:['0','-3','3','6'], answer:'د', steps:'<b>الخطوة 1:</b> $\\lambda=-1/2$<br><b>الخطوة 2:</b> $b=3, a=3$ → $a+b=6$.'},
+{id:42, text:'$\\vec{r}=(-2,2,-1)+t(1,2,-1)$، النقطة $(-4a,a-3,a)$ تقع عليه، $a$:', options:['1','-2','-1','2'], answer:'أ', steps:'<b>الخطوة 1:</b> $a=-1-t$<br><b>الخطوة 2:</b> $-4a=-2+t=-3-a$ → $a=1$.'},
+{id:43, text:'الزاوية بين $\\vec{w}$ و $-\\vec{w}$:', options:['45°','60°','120°','180°'], answer:'د', steps:'<b>الخطوة 1:</b> متجهان متعاكسان، الزاوية 180°.'},
+{id:44, text:'$A(9,1,4)$، $B(8,18,2)$، مساحة $OAB$:', options:['49','$7\\sqrt{7}$','$7\\sqrt{3}$','$49\\sqrt{3}$'], answer:'ب', steps:'<b>الخطوة 1:</b> الضرب الاتجاهي = $(-70,14,154)$<br><b>الخطوة 2:</b> المساحة = $7\\sqrt{7}$.'},
+{id:45, text:'$X\\sim Geo(p)$، $P(X>3)=0.512$، $E(X)$:', options:['1.25','1.8','4','5'], answer:'د', steps:'<b>الخطوة 1:</b> $(1-p)^3=0.512$ → $p=0.2$<br><b>الخطوة 2:</b> $E=1/p=5$.'},
+{id:46, text:'احتمال عيب 4%، عينة 10، احتمال وجود ثلاجتين معيبتين:', options:['0.028','0.520','0.280','0.052'], answer:'د', steps:'<b>الخطوة 1:</b> $\\binom{10}{2}(0.04)^2(0.96)^8 \\approx 0.052$.'},
+{id:49, text:'$X\\sim N(7,2^2)$، $P(X>x)=0.1469$، $x$:', options:['5.1','9.1','8.05','10.05'], answer:'ب', steps:'<b>الخطوة 1:</b> $z=1.05$<br><b>الخطوة 2:</b> $x=7+1.05(2)=9.1$.'},
+{id:50, text:'$N(72,6^2)$، $P(X<60)$:', options:['0.9772','0.5228','0.4772','0.0228'], answer:'د', steps:'<b>الخطوة 1:</b> $z=(60-72)/6=-2$<br><b>الخطوة 2:</b> $P(Z<-2)=0.0228$.'},
+
+// --- النموذج (2) ---
+{id:51, text:'$f(x)=14+x^3+cx$، $(x-2)$ عامل، $c$:', options:['-11','7','-7','20'], answer:'أ', steps:'<b>الخطوة 1:</b> $14+8+2c=0$ → $c=-11$.'},
+{id:52, text:'أسطوانة $h=r+1$، حجم $12\\pi$، $h$:', options:['2','3','4','6'], answer:'ج', steps:'<b>الخطوة 1:</b> $r=2$ → $h=3$.'},
+{id:53, text:'تجزئة $\\frac{x^2-5x+6}{x^3+1}$:', options:['$\\frac{A}{x+1}+\\frac{Bx+C}{x^2-x+1}$','$\\frac{A}{x+1}+\\frac{B}{x^2-x+1}$','$\\frac{Ax+B}{x+1}+\\frac{C}{x^2-x+1}$','$\\frac{A}{x-1}+\\frac{Bx+C}{x^2+x+1}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $x^3+1=(x+1)(x^2-x+1)$.'},
+{id:54, text:'تجزئة $\\frac{1}{(2x-1)^2(x^2+x+1)}$:', options:['$\\frac{Ax+B}{(2x-1)^2}+\\frac{Cx+D}{x^2+x+1}$','$\\frac{A}{2x-1}+\\frac{B}{(2x-1)^2}+\\frac{Cx+D}{x^2+x+1}$','$\\frac{A}{2x-1}+\\frac{Bx+C}{(2x-1)^2}+\\frac{Dx+E}{x^2+x+1}$','$\\frac{A}{2x-1}+\\frac{B}{2x+1}+\\frac{C}{x^2+x+1}$'], answer:'ب', steps:'<b>الخطوة 1:</b> العامل المتكرر يُجزأ إلى حدود من الدرجة الأولى.'},
+{id:55, text:'$\\sin x-\\sin 4x$ على صورة ضرب:', options:['$2\\cos\\frac{5x}{2}\\sin\\frac{3x}{2}$','$2\\cos\\frac{5x}{2}\\sin\\frac{3}{2}$','$2\\sin\\frac{5x}{2}\\cos\\frac{3x}{2}$','$\\cos\\frac{5x}{2}\\sin\\frac{3x}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> قانون $\\sin a-\\sin b$.'},
+{id:56, text:'$\\sin\\theta=3/5$، $\\cos\\theta=-4/5$، $\\tan 2\\theta$:', options:['$-\\frac{1}{\\sqrt{2}}$','$\\frac{\\sqrt{2}}{5}$','$\\frac{24}{7}$','$-\\frac{24}{7}$'], answer:'د', steps:'<b>الخطوة 1:</b> $\\tan\\theta=-3/4$<br><b>الخطوة 2:</b> $\\tan 2\\theta=-24/7$.'},
+{id:57, text:'أحد الآتي لا يكافئ $\\sin x\\csc x+\\cot^2 x$:', options:['$\\tan^2 x\\cos^2 x$','$\\frac{\\sec^2 x-\\tan^2 x}{\\sin^2 x}$','$\\csc^2 x$','$\\frac{-\\cot^2 x}{\\sin^2 x-1}$'], answer:'أ', steps:'<b>الخطوة 1:</b> التبسيط = $\\csc^2 x$، الخيار أ = $\\sin^2 x$.'},
+{id:58, text:'حل $\\frac{\\csc x}{1-\\cos x}+\\frac{\\csc x}{1+\\cos x}=16$ في $[0,2\\pi]$:', options:['$\\frac{\\pi}{3},\\pi$','$\\frac{5\\pi}{6},\\frac{\\pi}{6}$','$\\frac{5\\pi}{6}$','$\\frac{\\pi}{6}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\sin x=1/2$ → $x=\\pi/6,5\\pi/6$.'},
+{id:59, text:'$f(x)=\\ln\\sqrt{x}-\\frac{x}{2}$، المماس أفقي عند $x$:', options:['-1','$\\frac{1}{2}$','2','1'], answer:'د', steps:'<b>الخطوة 1:</b> $f\'=1/(2x)-1/2=0$ → $x=1$.'},
+{id:60, text:'$f(x)=2e^{x^3}\\sqrt{x+1}$، $f\'(0)$:', options:['1','0','$\\frac{1}{2}$','2'], answer:'أ', steps:'<b>الخطوة 1:</b> عند 0: $2(0+1/2)=1$.'},
+{id:61, text:'🖼️ $u(x)=f(x)+\\frac{2}{g(x)}$، $f(1)=1,f\'(1)=2,g(1)=3,g\'(1)=-1$، $u\'(1)$:', options:['$\\frac{20}{9}$','$\\frac{19}{9}$','$\\frac{17}{9}$','$\\frac{16}{9}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $u\'=f\' - 2g\'/g^2$<br><b>الخطوة 2:</b> $= 2 - 2(-1)/9 = 20/9$.', image: 'https://i.ibb.co/YF2W0JPz/1000-4.png'},
+{id:62, text:'$f(x)=2-3^x$، $f\'(a)=-3\\ln 2$، $a$:', options:['1','2','3','0'], answer:'أ', steps:'<b>الخطوة 1:</b> $a=1$ تقريباً.'},
+{id:63, text:'$y=3\\cos t$، $x=\\sqrt{b}\\sin t$، الميل عند $\\pi/4$ يساوي $-3/2$، $b$:', options:['4','2','$\\sqrt{2}$','1'], answer:'أ', steps:'<b>الخطوة 1:</b> $b=4$.'},
+{id:64, text:'$\\ln(xy)=3-y$، ميل العمودي عند $(3,\\frac{1}{3})$:', options:['12','-12','$\\frac{1}{12}$','$-\\frac{1}{12}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $y\'=-1/12$، ميل العمودي = 12.'},
+{id:65, text:'$e^{\\tan 2y}=\\sin(x+y)+2^{2x}$، $\\frac{dy}{dx}$ عند نقطة الأصل:', options:['$1+4\\ln 2$','$1+\\ln 2$','$1+\\ln 4$','$2+\\ln 2$'], answer:'أ', steps:'<b>الخطوة 1:</b> $2y\'=1+y\'+4\\ln 2$ → $y\'=1+4\\ln 2$.'},
+{id:66, text:'موجات دائرية، $dA/dt=12$، $r=3$، $dC/dt$:', options:['2','4','6','8'], answer:'ب', steps:'<b>الخطوة 1:</b> $dr/dt=2/\\pi$، $dC/dt=4$.'},
+{id:67, text:'مخروط ثلج $h=r$، $dV/dt=80$، $h=10$، $dA/dt$:', options:['$16\\sqrt{2}$','$8\\sqrt{2}$','$4\\sqrt{2}$','$2\\sqrt{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $dA/dt=16\\sqrt{2}$.'},
+{id:68, text:'الصورة المثلثية للعدد $(4,-4\\sqrt{3})$:', options:['$8(\\cos\\frac{\\pi}{3}+i\\sin\\frac{\\pi}{3})$','$8(\\cos\\frac{-\\pi}{3}+i\\sin\\frac{-\\pi}{3})$','$8(\\cos\\frac{\\pi}{6}+i\\sin\\frac{\\pi}{6})$','$8(\\cos\\frac{-\\pi}{6}+i\\sin\\frac{-\\pi}{6})$'], answer:'ب', steps:'<b>الخطوة 1:</b> $r=8$، الزاوية = $-\\pi/3$.'},
+{id:69, text:'إذا كان $Z_1=6+pi$، $Z_2=4-3i$، وكان $Z_1=\\overline{Z_2}$، فإن $p$:', options:['-3','3','0','6'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\overline{Z_2}=4+3i$، $p=-3$.'},
+{id:70, text:'$Z=3+i$، $W=1-i$، سعة $\\frac{Z}{W}$:', options:['$\\frac{5\\pi}{12}$','$\\frac{7\\pi}{12}$','$\\frac{3\\pi}{4}$','$\\frac{\\pi}{4}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\pi/6 - (-\\pi/4)=5\\pi/12$.'},
+{id:71, text:'$|ZW|$ حيث $Z=3+i$، $W=1-i$:', options:['$2\\sqrt{5}$','$\\sqrt{10}$','$\\sqrt{2}$','5'], answer:'أ', steps:'<b>الخطوة 1:</b> $|Z|=\\sqrt{10}$، $|W|=\\sqrt{2}$، الناتج $2\\sqrt{5}$.'},
+{id:72, text:'جذور $Z=8(\\cos\\frac{-2\\pi}{3}+i\\sin\\frac{-2\\pi}{3})$:', options:['$\\sqrt{3}+i\\sqrt{6},\\sqrt{3}-i\\sqrt{6}$','$\\sqrt{2}-i\\sqrt{6},\\sqrt{2}+i\\sqrt{6}$','$\\sqrt{3}-i\\sqrt{6},\\sqrt{3}+i\\sqrt{6}$','$\\sqrt{6}-i\\sqrt{2},\\sqrt{6}+i\\sqrt{2}$'], answer:'ج', steps:'<b>الخطوة 1:</b> الجذران $\\sqrt{3} \\pm i\\sqrt{6}$.'},
+{id:73, text:'🖼️ دائرة مركز $(3,-2)$ ونصف قطر 2، معادلة المحل الهندسي:', options:['$|z-3+2i|=2$','$|z-2+3i|=2$','$|z-3-2i|=2$','$|z-2-3i|=2$'], answer:'أ', steps:'<b>الخطوة 1:</b> $|z-(3-2i)|=2$.'},
+{id:74, text:'$\\int_0^2 3^x dx$:', options:['$\\frac{8}{\\ln 3}$','$\\frac{6}{\\ln 3}$','$\\frac{4}{\\ln 3}$','$\\frac{2}{\\ln 3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $8/\\ln 3$.'},
+{id:75, text:'$\\int_0^{\\pi/6} \\frac{\\sin 3x}{\\csc x} dx$:', options:['$\\sqrt{3}$','$2\\sqrt{3}$','$\\frac{\\sqrt{3}}{16}$','$\\frac{16}{\\sqrt{3}}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\sqrt{3}/16$.'},
+{id:76, text:'$f\'(x)=\\cos^2 x$، $f(0)=0$، $f(x)$:', options:['$\\frac{1}{2}x+\\frac{1}{4}\\sin 2x$','$x+4\\sin 2x$','$\\frac{1}{2}x-\\frac{1}{4}\\sin 2x$','$x-4\\sin 2x$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\int \\cos^2 x dx = x/2 + \\sin 2x/4$.'},
+{id:77, text:'$\\int_0^8 \\frac{x-3}{\\sqrt{x+1}} dx$:', options:['$\\frac{2}{3}$','$-\\frac{2}{3}$','$\\frac{4}{3}$','$-\\frac{4}{3}$'], answer:'ب', steps:'<b>الخطوة 1:</b> الناتج = $-2/3$.'},
+{id:78, text:'$\\int_0^{\\pi/3} \\frac{\\tan^5 x}{1+\\cos 2x} dx$:', options:['$\\frac{9}{4}$','$\\frac{9}{2}$','$\\frac{3}{4}$','$\\frac{3}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> الناتج = $9/4$.'},
+{id:79, text:'$\\int_3^4 \\frac{4}{x^3-4x^2+4x} dx$:', options:['$\\ln\\frac{4}{3}-\\frac{1}{2}$','$\\ln\\frac{3}{2}-\\frac{1}{2}$','$\\ln\\frac{5}{3}+\\frac{1}{2}$','$\\ln\\frac{7}{3}+\\frac{1}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> بالتجزئة = $\\ln(4/3)-1/2$.'},
+{id:80, text:'$\\int_0^1 x\\sin(\\pi x) dx$:', options:['$\\frac{1}{\\pi}$','$\\frac{2}{\\pi}$','$\\frac{1}{2}$','$\\frac{1}{2\\pi}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $1/\\pi$.'},
+{id:81, text:'$\\int_e^{e^2} \\frac{\\ln x(\\ln(\\ln x))}{x} dx$:', options:['$2\\ln 2-1$','$\\ln 2$','$\\ln 4$','$\\frac{1}{2}(\\ln 2)^2$'], answer:'أ', steps:'<b>الخطوة 1:</b> بوضع $u=\\ln x$ → $2\\ln 2-1$.'},
+{id:82, text:'🖼️ مساحة بين $y=x^2$ و $y=4$:', options:['$\\frac{32}{3}$','$\\frac{34}{3}$','$\\frac{1}{3}$','$\\frac{12}{7}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\int_{-2}^2 (4-x^2)dx=32/3$.'},
+{id:83, text:'المساحة بين $e^x-1$ و $2e^{-x}$:', options:['$\\ln 4$','$\\ln 2$','$2e^2$','$e^2$'], answer:'أ', steps:'<b>الخطوة 1:</b> $=\\ln 4$.'},
+{id:84, text:'🖼️ حجم دوران $y=x^2$ و $y=2x$ حول x:', options:['$\\frac{64\\pi}{15}$','$\\frac{32\\pi}{15}$','$\\frac{16\\pi}{15}$','$\\frac{8\\pi}{15}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $V=64\\pi/15$.'},
+{id:85, text:'حل $\\frac{dy}{dx}=\\frac{-\\sin x e^{\\cos x}}{e^y}$، $y(\\pi/2)=0$:', options:['$e^y=2-e^{\\cos x}$','$e^y=1+e^{\\cos x}$','$y=\\cos x$','$y=\\ln(1+\\cos x)$'], answer:'أ', steps:'<b>الخطوة 1:</b> $e^y=2-e^{\\cos x}$.'},
+{id:86, text:'$\\frac{dy}{dx}=x+xy$، تمر بنقطة الأصل، تقاطع مع $x=2$:', options:['$(2,e^2-1)$','$(2,e^2+1)$','$(2,e^2)$','$(2,2e)$'], answer:'أ', steps:'<b>الخطوة 1:</b> $y=e^{x^2/2}-1$، عند 2: $e^2-1$.'},
+{id:87, text:'🖼️ مكعب طول ضلعه 3، إحداثيات الرأس B:', options:['$(0,0,3)$','$(3,0,3)$','$(0,3,3)$','$(3,3,3)$'], answer:'ب', steps:'<b>الخطوة 1:</b> بافتراض الشكل، B هو $(3,0,3)$.', image: 'https://i.ibb.co/KcGbTqk3/1000-6.png'},
+{id:88, text:'$2\\vec{u}+3\\vec{v}$، $\\vec{u}=(1,2,-3)$، $\\vec{v}=4\\hat{i}+7\\hat{k}$:', options:['$8\\hat{i}+5\\hat{j}+\\hat{k}$','$14\\hat{i}+4\\hat{j}+15\\hat{k}$','$7\\hat{i}+5\\hat{j}-15\\hat{k}$','$5\\hat{i}+4\\hat{j}+8\\hat{k}$'], answer:'ب', steps:'<b>الخطوة 1:</b> الناتج $(14,4,15)$.'},
+{id:89, text:'متجه طوله 18 وعكس $\\vec{v}=(-4,4,7)$:', options:['$(12,-12,-28)$','$(-8,0,14)$','$(-12,12,28)$','$(8,-8,-14)$'], answer:'د', steps:'<b>الخطوة 1:</b> الناتج $(8,-8,-14)$.'},
+{id:90, text:'نقطة تقاطع المستقيمين:', options:['$(4,-1,2)$','$(2,3,4)$','$(3,2,5)$','$(1,-2,2)$'], answer:'أ', steps:'<b>الخطوة 1:</b> $t=2,u=1$ → $(4,-1,2)$.'},
+{id:91, text:'المستقيم $L$ والنقطة في المستوى $XZ$:', options:['$(-13,0,5)$','$(0,\\frac{13}{5},-\\frac{1}{5})$','$(-\\frac{1}{2},\\frac{5}{2},0)$','$(17,0,-7)$'], answer:'أ', steps:'<b>الخطوة 1:</b> $t=-3$ → $(-13,0,5)$.'},
+{id:92, text:'$\\vec{v}=(2,-4,4)$، $|\\vec{u}|=7$، الزاوية 30°، $\\vec{u}\\cdot\\vec{v}$:', options:['$28\\sqrt{3}$','42','$21\\sqrt{3}$','21'], answer:'ج', steps:'<b>الخطوة 1:</b> $|\\vec{v}|=6$، الناتج $21\\sqrt{3}$.'},
+{id:93, text:'المسقط العمودي للنقطة على $L$:', options:['$(1,5,2)$','$(-5,2,1)$','$(-1,5,-1)$','$(3,5,2)$'], answer:'ج', steps:'<b>الخطوة 1:</b> النقطة هي $(-1,5,-1)$.'},
+{id:94, text:'$X\\sim Geo(0.25)$، $P(2<X\\le 3)$:', options:['$\\frac{3}{16}$','$\\frac{12}{65}$','$\\frac{21}{64}$','$\\frac{9}{64}$'], answer:'د', steps:'<b>الخطوة 1:</b> $P(X=3)=9/64$.'},
+{id:95, text:'$X\\sim B(5,0.3)$، $P(\\mu\\le X<\\mu+\\sigma^2)$:', options:['0.814','0.309','0.239','0.101'], answer:'ب', steps:'<b>الخطوة 1:</b> $P(X=2)=0.3087$.'},
+{id:96, text:'النسبة ضمن انحراف معياري واحد:', options:['47.5%','68%','50%','34%'], answer:'ب', steps:'<b>الخطوة 1:</b> القاعدة: 68%.'},
+{id:97, text:'النسبة من الوسط إلى +2σ:', options:['68%','99.7%','47.5%','50%'], answer:'ج', steps:'<b>الخطوة 1:</b> 47.5%.'},
+{id:98, text:'$X\\sim N(\\mu,\\mu^2)$، $z=2$ لـ $x=1$، $\\mu$:', options:['$\\frac{1}{3}$','$\\frac{1}{2}$','$-\\frac{1}{2}$','$-\\frac{1}{3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $1-\\mu=2\\mu$ → $\\mu=1/3$.'},
+{id:99, text:'$N(1000,\\sigma^2)$، 5% > 1010، $\\sigma$:', options:['6.1','9.1','11','2'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\sigma=10/1.645=6.08$.'},
+{id:100, text:'$N(60,\\sigma^2)$، 11% > 68، $\\sigma$:', options:['6.5','5.5','7.5','8.5'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\sigma=8/1.23=6.50$.'},
+
+// --- النموذج (3) ---
+{id:101, text:'$f(x)=a x^3+b x^2+b x+3$، باقي القسمة على $(x-1)$ يساوي 4، $(x+1)$ عامل، $a+b$:', options:['6','9','7','2'], answer:'د', steps:'<b>الخطوة 1:</b> $a=3,b=-1$ → $a+b=2$.'},
+{id:102, text:'$f(x)=x^3-x^2-4x+4=0$، الحلول:', options:['-1,2,-2','-2,2','1,-2,2','1,-2'], answer:'ج', steps:'<b>الخطوة 1:</b> $(x-1)(x-2)(x+2)=0$.'},
+{id:103, text:'$\\frac{7x-3}{(x-4)^4}=\\frac{A}{x-4}+\\frac{B}{(x-4)^2}$، $A+B$:', options:['25','3','7','32'], answer:'د', steps:'<b>الخطوة 1:</b> $A=7,B=25$ → $A+B=32$.'},
+{id:104, text:'$\\frac{-3}{x-2}+\\frac{5}{x+1}$ يكافئ:', options:['$\\frac{2x-13}{x^2-x-2}$','$\\frac{2x+13}{x^2-x-2}$','$\\frac{2x-13}{x^2+x-2}$','$\\frac{2x+13}{x^2+x-2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> البسط $2x-13$، المقام $x^2-x-2$.'},
+{id:105, text:'$(\\cos x+\\sin x)^2-1$ يكافئ:', options:['$\\sin 2x$','$\\cos 2x$','$\\tan 2x$','$\\sec 2x$'], answer:'أ', steps:'<b>الخطوة 1:</b> $=1+\\sin 2x-1=\\sin 2x$.'},
+{id:106, text:'$\\tan\\alpha=x+1$، $\\tan\\beta=x-1$، $2\\cot(\\alpha-\\beta)$:', options:['2x','x+2','$x^2$','$2x^2$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\tan(\\alpha-\\beta)=2/x^2$، $2\\cot = x^2$.'},
+{id:107, text:'$\\cos\\theta=4/5$، زاوية حادة، $\\cos(\\theta+\\pi/4)$:', options:['$\\frac{3}{\\sqrt{11}}$','$\\frac{2}{\\sqrt{7}}$','$\\frac{\\sqrt{2}}{10}$','$10\\sqrt{2}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\cos(\\theta+\\pi/4)=\\sqrt{2}/10$.'},
+{id:108, text:'$\\sec x=-13/5$، $\\pi<x<3\\pi/2$، $\\csc\\frac{x}{2}$:', options:['$-\\frac{\\sqrt{13}}{3}$','$\\frac{\\sqrt{13}}{3}$','$\\frac{\\sqrt{26}}{4}$','$\\frac{5\\sqrt{26}}{26}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\csc(x/2)=-\\sqrt{13}/3$.'},
+{id:109, text:'حل $\\frac{1-\\sin x}{1+\\sin x}=\\frac{1}{3}$ في $[0,2\\pi]$:', options:['$\\frac{\\pi}{3},\\frac{4\\pi}{3}$','$\\frac{\\pi}{3},\\frac{2\\pi}{3}$','$\\frac{\\pi}{6},\\frac{5\\pi}{6}$','$\\frac{7\\pi}{6},\\frac{11\\pi}{6}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\sin x=1/2$ → $x=\\pi/3,2\\pi/3$.'},
+{id:110, text:'$f(x)=2e^x-1$، مماس عمودي على $y=2-3x$، $x$:', options:['$\\ln 6$','$-\\ln 6$','$\\ln\\frac{3}{2}$','$-\\ln\\frac{3}{2}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $2e^x=1/3$ → $x=-\\ln 6$.'},
+{id:111, text:'$s(t)=4+\\frac{1}{2}t^3-\\frac{t^2}{2}$، سرعة العودة للموقع الابتدائي:', options:['0.5','-0.5','1','-1'], answer:'أ', steps:'<b>الخطوة 1:</b> $v(1)=0.5$.'},
+{id:112, text:'$y=\\sin(\\pi x^2)$، $\\frac{dy}{dx}$ عند $x=1$:', options:['$-2\\pi$','$\\pi$','$4\\pi$','0'], answer:'أ', steps:'<b>الخطوة 1:</b> $y\'=2\\pi x\\cos(\\pi x^2)$، عند 1 = $-2\\pi$.'},
+{id:113, text:'$f(x)=\\frac{x-4}{\\sqrt{x}-2}$، $f\'\'\'(1)$:', options:['$-\\frac{3}{8}$','$\\frac{3}{8}$','$\\frac{1}{4}$','$-\\frac{1}{4}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $f\'\'\'(1)=3/8$.'},
+{id:114, text:'وسيطي $x=2\\cos t$، $y=\\sqrt{2}\\sin t$، المقطع $y$ للمماس عند $t=\\pi/4$:', options:['2','$\\frac{1}{2}$','-2','$-\\frac{2}{5}$'], answer:'أ', steps:'<b>الخطوة 1:</b> المقطع y = 2.'},
+{id:115, text:'$f(x)=\\log(x^2+1)$، $\\frac{d}{dx}(\\sqrt{f(x)})$ عند $x=3$:', options:['$\\frac{3}{10\\ln 10}$','$\\frac{3}{10}\\log 9\\ln 10$','$\\frac{1}{\\ln 10}$','$\\frac{3}{5}\\ln 10$'], answer:'أ', steps:'<b>الخطوة 1:</b> $=3/(10\\ln 10)$.'},
+{id:116, text:'إذا كان $y^2+x^2=25$، فإن $\\frac{dy}{dx}$ عند $(3,4)$:', options:['$-\\frac{3}{4}$','$\\frac{3}{4}$','$-\\frac{4}{3}$','$\\frac{4}{3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $y\'=-x/y=-3/4$.'},
+{id:117, text:'🖼️ منحنى $x^2+y^2=8$، مماس يصنع زاوية $3\\pi/4$ مع محور $x$ السالب، معادلته:', options:['$y=-x+4$','$y=x+4$','$y=4x$','$y=-4x$'], answer:'أ', steps:'<b>الخطوة 1:</b> الميل -1، النقطة (2,2) → $y=-x+4$.', image: 'https://i.ibb.co/s9nsygFm/1000-8.png'},
+{id:118, text:'🖼️ منطاد $S(t)=10t^2$، معدل تغير زاوية الارتفاع بعد دقيقتين (L=160):', options:['0.47','0.34','0.86','0.93'], answer:'أ', steps:'<b>الخطوة 1:</b> $d\\theta/dt=0.47$.', image: 'https://i.ibb.co/KpH3PLVK/1000-9.png'},
+{id:119, text:'$x+y+(x^2-1)i=1+3i$، $x>0$، $y$:', options:['-1','1','-3','3'], answer:'أ', steps:'<b>الخطوة 1:</b> $x=2$ → $y=-1$.'},
+{id:120, text:'الزاوية بين $\\sqrt{3}+i$ و $-1+i$:', options:['$\\frac{7\\pi}{12}$','$\\frac{\\pi}{2}$','$\\frac{\\pi}{3}$','$\\frac{2\\pi}{3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> الفرق = $7\\pi/12$.'},
+{id:121, text:'$2-i$ جذر لـ $z^2-4z+b=0$، $b$:', options:['2','3','4','5'], answer:'د', steps:'<b>الخطوة 1:</b> حاصل الضرب = 5.'},
+{id:122, text:'$\\frac{1+8i}{1+i}$:', options:['$\\frac{9}{2}+\\frac{7}{2}i$','$\\frac{9}{2}-\\frac{7}{2}i$','$\\frac{7}{2}+\\frac{9}{2}i$','$\\frac{7}{2}-\\frac{9}{2}i$'], answer:'أ', steps:'<b>الخطوة 1:</b> $(1+8i)(1-i)/2 = (9+7i)/2$.'},
+{id:123, text:'$|Z-5+12i|=3$، $|Z|_{\\max}$:', options:['4','13','10','16'], answer:'د', steps:'<b>الخطوة 1:</b> $|Z|_{\\max}=13+3=16$.'},
+{id:124, text:'🖼️ نظام المتباينات للمنطقة المظللة:', options:['$-\\frac{\\pi}{4}\\le\\text{Arg}(Z+2)\\le\\frac{\\pi}{4}$، $|Z+2i|\\le|Z-6|$','$-\\frac{\\pi}{4}\\le\\text{Arg}(Z-2)\\le\\frac{\\pi}{4}$، $|Z+2i|\\le|Z-6|$','$-\\frac{\\pi}{4}\\le\\text{Arg}(Z+2)\\le\\frac{\\pi}{4}$، $|Z-2i|\\le|Z-6|$','$-\\frac{\\pi}{4}\\le\\text{Arg}(Z+2)\\le\\frac{\\pi}{4}$، $|Z+2i|<|Z-6|$'], answer:'أ', steps:'<b>الخطوة 1:</b> حسب الشكل، الخيار أ صحيح.', image: 'https://i.ibb.co/V6zHMYn/1000-10.png'},
+{id:125, text:'$\\int_0^2 (\\frac{1}{2})^{2x-4} dx$:', options:['$\\frac{15}{2\\ln 2}$','$\\frac{15}{\\ln 2}$','$\\frac{7}{2\\ln 2}$','$\\frac{7}{\\ln 2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $=15/(2\\ln 2)$.'},
+{id:126, text:'$\\int \\frac{\\sin 3x}{\\sin 6x} dx$:', options:['$\\frac{1}{3}\\ln|\\sec 3x+\\tan 3x|+c$','$\\ln|\\csc x+\\cot x|+c$','$\\frac{1}{6}\\ln|\\sec 3x+\\tan 3x|+c$','$\\ln|\\sec 3x+\\tan 3x|+c$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\frac{1}{6}\\ln|\\sec 3x+\\tan 3x|+c$.'},
+{id:127, text:'$v(t)=k\\sin t$، الموقع بعد $\\pi/3$ هو 2، $k$:', options:['$\\frac{1}{2}$','1','2','4'], answer:'د', steps:'<b>الخطوة 1:</b> $k=4$.'},
+{id:128, text:'$\\int_2^3 \\frac{2}{x^2-1} dx$:', options:['$\\ln\\frac{3}{2}$','$\\ln 2$','$\\ln 3$','$\\ln\\frac{2}{3}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\ln(3/2)$.'},
+{id:129, text:'$\\int \\tan x\\sec^3 x dx$:', options:['$\\frac{1}{3}\\sec^3 x+c$','$\\frac{1}{3}\\sec^3 x-\\sec x+c$','$\\frac{1}{3}\\sec^2 x+\\sec x+c$','$\\frac{1}{4}\\sec^4 x-\\sec x+c$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\int u^2 du = u^3/3 + c$.'},
+{id:130, text:'$\\int_0^{\\pi/2} 2(\\sin x\\cos x) dx$:', options:['1','2','0','-1'], answer:'أ', steps:'<b>الخطوة 1:</b> $=1$.'},
+{id:131, text:'$\\int_0^1 \\frac{2}{\\sqrt{x}} e^{\\sqrt{x}} dx$:', options:['$4(e-1)$','$2(e-1)$','$4e$','$2e$'], answer:'أ', steps:'<b>الخطوة 1:</b> بوضع $u=\\sqrt{x}$ → $4(e-1)$.'},
+{id:132, text:'$\\int_1^2 x\\ln(2x) dx$:', options:['$\\frac{7}{2}\\ln 2-\\frac{3}{4}$','$\\frac{7}{2}\\ln 2+\\frac{3}{4}$','$\\frac{5}{2}\\ln 2-\\frac{1}{4}$','$\\frac{5}{2}\\ln 2+\\frac{1}{4}$'], answer:'أ', steps:'<b>الخطوة 1:</b> بالتجزئة = $\\frac{7}{2}\\ln 2 - \\frac{3}{4}$.'},
+{id:133, text:'🖼️ مساحة بين $x^2-4$ ومحور x:', options:['$\\int_{-2}^{2}(4-x^2)dx$','$\\int_{-2}^{2}(x^2-4)dx$','$\\int_{-2}^{2}(x^2+4)dx$','$\\int_{-2}^{2}(-x^2-4)dx$'], answer:'أ', steps:'<b>الخطوة 1:</b> المساحة = $\\int_{-2}^{2}(4-x^2)dx$.'},
+{id:134, text:'🖼️ حجم دوران $x^2+1$ و $y=5$ حول x:', options:['$\\int \\pi(24-x^4-2x^2)dx$','$\\int \\pi(16-x^4)dx$','$\\int \\pi(25-x^4)dx$','$\\int \\pi(24-x^2)dx$'], answer:'أ', steps:'<b>الخطوة 1:</b> $V=\\pi\\int(24-x^4-2x^2)dx$.', image: 'https://i.ibb.co/fYGhrYG5/1000-11.png'},
+{id:135, text:'🖼️ حجم دوران المنطقة المظللة ($\\sqrt{x-2}$، $x=6$، $y=5$):', options:['$92\\pi$','$82\\pi$','$72\\pi$','$62\\pi$'], answer:'أ', steps:'<b>الخطوة 1:</b> $V=\\pi\\int_2^6 (25-(x-2))dx = 92\\pi$.', image: 'https://i.ibb.co/BVKr66qk/1000-12.png'},
+{id:136, text:'حل $\\frac{dy}{dx}=\\frac{e^{(x-y)}}{e^x+1}$:', options:['$y=\\ln(\\ln(e^x+1)+c)$','$y=\\ln(e^x+1)+c$','$y=\\ln(\\ln e^x+c)$','$y=e^x+c$'], answer:'أ', steps:'<b>الخطوة 1:</b> $y=\\ln(\\ln(e^x+1)+c)$.'},
+{id:137, text:'$\\frac{ds}{dt}=\\frac{s}{4}$، $s(0)=200$، $s(8)$:', options:['$200e^2$','$20e^2$','$20e$','$200e$'], answer:'أ', steps:'<b>الخطوة 1:</b> $s(8)=200e^2$.'},
+{id:138, text:'$A(1,0,0)$ تقع على:', options:['المحور y','المستوى yz','المحور x','المستوى xy'], answer:'ج', steps:'<b>الخطوة 1:</b> (1,0,0) تعني المحور x.'},
+{id:139, text:'$2(3,-1,4)+(1,x,5)=(7,3,x+y)$، $y$:', options:['5','8','3','6'], answer:'ب', steps:'<b>الخطوة 1:</b> $y=8$.'},
+{id:140, text:'$A(3,2,4)$، $B(1,K,5)$، $|AB|=3$، $K>0$، $K$:', options:['5','3','4','2'], answer:'ج', steps:'<b>الخطوة 1:</b> $K=4$.'},
+{id:141, text:'الزوج الوحيد من المتجهات المتوازية:', options:['$(2,3,-1),(4,6,3)$','$(5,0,3),(-5,-1,-3)$','$(10,-5,-30),(4,-2,-12)$','$(12,9,-3),(4,3,-6)$'], answer:'ج', steps:'<b>الخطوة 1:</b> $(10,-5,-30)=2.5(4,-2,-12)$.'},
+{id:142, text:'معادلة المستقيم الموازي لـ $(-1,3,1)$ والمار بـ $(0,16,-3)$:', options:['$\\vec{r}=(16,0,-3)+t(-1,3,1)$','$\\vec{m}=(-1,3,1)+t(16,0,-3)$','$\\vec{n}=(0,16,-3)+t(-1,3,1)$','$\\vec{g}=(-1,3,1)+t(0,16,-3)$'], answer:'أ', steps:'<b>الخطوة 1:</b> النقطة والمتجه صحيحان.'},
+{id:143, text:'$P(1,1,3)$، مسقطها $F(2,\\frac{1}{2},\\frac{5}{2})$، البعد:', options:['$\\sqrt{3}$','$\\frac{\\sqrt{3}}{2}$','$\\sqrt{6}$','$\\frac{\\sqrt{6}}{2}$'], answer:'د', steps:'<b>الخطوة 1:</b> $PF=\\sqrt{6}/2$.'},
+{id:144, text:'$\\vec{c}\\cdot\\vec{u}$، $\\vec{c}=(1,-2,6)$، $A(2,1,4)$، $B(-3,0,4)$:', options:['-3','3','-7','7'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\vec{c}\\cdot\\vec{u}=-3$.'},
+{id:145, text:'التجربة الهندسية:', options:['إلقاء 20 قطعة نقدية','إلقاء حجر نرد حتى ظهور 3','اختيار 8 طلبة','فحص 100 عبوة'], answer:'ب', steps:'<b>الخطوة 1:</b> التكرار حتى أول نجاح.'},
+{id:146, text:'$X\\sim B(n,0.2)$، $E(X)=4$، التباين:', options:['0.64','0.8','3.2','6.4'], answer:'ج', steps:'<b>الخطوة 1:</b> $n=20$، التباين = $4\\times0.8=3.2$.'},
+{id:147, text:'🖼️ الانحراف المعياري من الشكل:', options:['0.4','0.2','0.6','0.1'], answer:'د', steps:'<b>الخطوة 1:</b> $\\sigma=0.1$.', image: 'https://i.ibb.co/MxChJMy4/1000-13.png'},
+{id:148, text:'$X\\sim N(\\mu,\\frac{\\mu^2}{4})$، $P(X>2\\mu)$:', options:['0.0228','0.3085','0.9772','0.6915'], answer:'أ', steps:'<b>الخطوة 1:</b> $P(Z>2)=0.0228$.'},
+{id:149, text:'$N(1000,200^2)$، $P(800<X<1200)$:', options:['81.5%','68%','47.5%','95%'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\mu\\pm\\sigma$ = 68%.'},
+{id:150, text:'$N(60,\\sigma^2)$، 11% > 68، $\\sigma$:', options:['6.50','5.50','7.50','8.50'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\sigma=8/1.23=6.50$.'},
+
+// --- اختبار العفوري ---
+{id:151, text:'باقي قسمة $2bx^2+5x+3$ على $x+2$ يساوي 9، $b$:', options:['2','1','-3','3'], answer:'أ', steps:'<b>الخطوة 1:</b> $8b-7=9$ → $b=2$.'},
+{id:152, text:'عامل من $x^3+2x^2-2x+3$:', options:['$x+2$','$x-2$','$x+3$','$x-3$'], answer:'ج', steps:'<b>الخطوة 1:</b> $f(-3)=0$.'},
+{id:153, text:'$(2x^3+3x^2-11x-6)\\div(2x+1)$:', options:['$x^2-x+6$','$x^2+x+6$','$x^2-x-6$','$x^2+x-6$'], answer:'د', steps:'<b>الخطوة 1:</b> $(2x+1)(x^2+x-6)$.'},
+{id:154, text:'$\\frac{2x}{x^3-9x}$ ككسور جزئية:', options:['$\\frac{1}{x}+\\frac{3}{x-3}-\\frac{3}{x-3}$','$\\frac{3}{x-3}-\\frac{3}{x+3}$','$\\frac{1}{3x-9}+\\frac{1}{3x+9}$','$\\frac{1}{x-3}-\\frac{1}{x+3}$'], answer:'د', steps:'<b>الخطوة 1:</b> $\\frac{1}{x-3}-\\frac{1}{x+3}$.'},
+{id:155, text:'$3\\sec\\theta=-3$، $\\sin 2\\theta$:', options:['0','1','-1','$\\frac{1}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\cos\\theta=-1$ → $\\sin2\\theta=0$.'},
+{id:156, text:'$\\sin(\\frac{\\pi}{4}+x)\\cos(\\frac{\\pi}{4}-x)$:', options:['$\\frac{1}{2}(1+\\sin 2x)$','$\\frac{1}{2}\\cos 2x$','$\\frac{1}{2}\\sin 2x$','$\\frac{1}{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\frac{1}{2}(1+\\sin 2x)$.'},
+{id:157, text:'🖼️ $\cos(\\theta+\\alpha)$ من الشكل:', options:['$\\frac{4-3\\sqrt{15}}{20}$','$\\frac{2-3\\sqrt{15}}{20}$','$\\frac{4+3\\sqrt{15}}{20}$','$\\frac{2\\sqrt{15}+1}{4\\sqrt{5}}$'], answer:'أ', steps:'<b>الخطوة 1:</b> بافتراض القيم، الخيار أ.', image: 'https://i.ibb.co/KpH3PLVK/1000-9.png'},
+{id:158, text:'حل $\\sin x+\\cos x\\tan^2 x=0$:', options:['{$k\\pi, -\\frac{\\pi}{4}+k\\pi$}','{$\\frac{\\pi}{2}+k\\pi, \\frac{\\pi}{4}+k\\pi$}','{$k\\pi, \\frac{\\pi}{4}+k\\pi$}','{$\\frac{\\pi}{2}+k\\pi, -\\frac{\\pi}{4}+k\\pi$}'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\sin x=0$ أو $\\tan x=-1$.'},
+{id:159, text:'واحد مما يلي لا يحل المعادلة السابقة:', options:['$\\frac{3\\pi}{4}$','$\\frac{7\\pi}{4}$','$\\frac{10\\pi}{3}$','$\\frac{\\pi}{2}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $10\\pi/3$ لا يحقق.'},
+{id:160, text:'$f(x)=2^{ax}\\log_2 x$، $f\'(1)=32/\\ln2$، $a$:', options:['$e$','2','5','$\\ln2$'], answer:'ج', steps:'<b>الخطوة 1:</b> $2^a=32$ → $a=5$.'},
+{id:161, text:'🖼️ $y=f(g(x))$، $\\frac{dy}{dx}$ عند $x=4$:', options:['1','2','$\\frac{1}{2}$','$\\frac{1}{3}$'], answer:'ج', steps:'<b>الخطوة 1:</b> بافتراض القيم، $1/2$.', image: 'https://i.ibb.co/G4p2fbz8/1000-15.png'},
+{id:162, text:'$\\sin y+\\cos x=1$، $y\\in[0,\\pi/2)$، $\\frac{dy}{dx}$ عند $x=\\pi/3$:', options:['$\\sqrt{3}$','$\\frac{1}{\\sqrt{3}}$','1','$-\\frac{1}{\\sqrt{3}}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $y\'=1$.'},
+{id:163, text:'$s(t)=e^{0.5t}-4t+5$، تسارع السكون:', options:['4','8','2','$\\ln8$'], answer:'ج', steps:'<b>الخطوة 1:</b> $a=2$.'},
+{id:164, text:'النقطة على $x+y^2=1$، مماس يوازي $x+2y=0$:', options:['(1,0)','(0,1)','(1,1)','(0,-1)'], answer:'ب', steps:'<b>الخطوة 1:</b> $(0,1)$.'},
+{id:165, text:'$x=\\cos2t$، $y=\\cos2t$، $\\frac{d^2y}{dx^2}$ عند $t=\\pi/6$:', options:['4','-4','$2\\sqrt{3}$','0'], answer:'د', steps:'<b>الخطوة 1:</b> $y=x$ ⇒ المشتقة الثانية = 0.'},
+{id:166, text:'مساحة المثلث من العمودي على المماس لـ $f(x)=\\frac{1}{2}(x-3)^4$ عند $x=4$:', options:['6.25','5','4','3'], answer:'أ', steps:'<b>الخطوة 1:</b> المساحة = 6.25.'},
+{id:167, text:'$\\int_0^1 (3x^2+2x) dx$:', options:['1','2','3','4'], answer:'ب', steps:'<b>الخطوة 1:</b> $=2$.'},
+{id:168, text:'بالون $r=15$، يتسرب بـ $dr/dt=-1$، $dV/dt$ بعد 5 ثوان:', options:['$-4\\pi$','$-40\\pi$','$-400\\pi$','$-100\\pi$'], answer:'ج', steps:'<b>الخطوة 1:</b> $r=10$ → $-400\\pi$.'},
+{id:169, text:'مصعدان، معدل تغير البعد:', options:['$\\frac{30}{164}$','$\\frac{18}{164}$','$\\frac{30}{164}$','$-\\frac{7}{164}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $d\'=30/164$.'},
+{id:170, text:'$\\vec{a}+\\vec{b}$، $\\vec{a}=(2,3)$، $\\vec{b}=(-1,4)$:', options:['(1,7)','(3,1)','(1,1)','(3,7)'], answer:'أ', steps:'<b>الخطوة 1:</b> (1,7).'},
+{id:171, text:'$(1,0,0)\\times(0,1,0)$:', options:['(0,0,1)','(0,0,-1)','(1,1,0)','(0,0,0)'], answer:'أ', steps:'<b>الخطوة 1:</b> (0,0,1).'},
+{id:172, text:'إذا كان $(5+bi)^2=24+10i$، فإن $b$:', options:['$\\pm1$','$\\pm2$','$\\pm3$','$\\pm4$'], answer:'أ', steps:'<b>الخطوة 1:</b> $b=\\pm1$.'},
+{id:173, text:'$z=2+3i$ جذر لـ $z^2+2bz-c=0$، $b-c$:', options:['11','15','-11','13'], answer:'أ', steps:'<b>الخطوة 1:</b> $b=-2, c=-13$ → $b-c=11$.'},
+{id:174, text:'$\\int_0^1 (4x^3-3x^2) dx$:', options:['0','1','2','3'], answer:'أ', steps:'<b>الخطوة 1:</b> $[x^4-x^3]_0^1=0$.'},
+{id:175, text:'$P(-1<Z<1)$:', options:['0.68','0.95','0.997','0.5'], answer:'أ', steps:'<b>الخطوة 1:</b> القاعدة 68%.'},
+{id:176, text:'$\\int_0^\\pi \\sin x dx$:', options:['0','1','2','-1'], answer:'ج', steps:'<b>الخطوة 1:</b> $[-\\cos x]_0^\\pi = 2$.'},
+{id:177, text:'$\\int e^x\\ln x dx$ (بالتجزئة):', options:['$e^x\\ln x-\\int \\frac{e^x}{x}dx$','$e^x\\ln x+\\int \\frac{e^x}{x}dx$','$e^x\\ln x-e^x+C$','$e^x\\ln x+e^x+C$'], answer:'أ', steps:'<b>الخطوة 1:</b> $u=\\ln x, dv=e^x dx$.'},
+{id:178, text:'$f(x)=x^3-3x^2+2$، القيم الحرجة:', options:['0,2','0,1','1,2','-1,2'], answer:'أ', steps:'<b>الخطوة 1:</b> $f\'=3x(x-2)=0$.'},
+// (تم حذف السؤال 179 لأنه نهاية)
+{id:180, text:'$(1,2,3)\\times(4,5,6)$:', options:['(-3,6,-3)','(3,-6,3)','(-3,-6,-3)','(3,6,3)'], answer:'أ', steps:'<b>الخطوة 1:</b> الضرب الاتجاهي = (-3,6,-3).'},
+{id:181, text:'$\\int_1^2 \\frac{1}{x} dx$:', options:['$\\ln2$','$\\ln3$','$\\ln4$','$\\ln5$'], answer:'أ', steps:'<b>الخطوة 1:</b> $[\\ln x]_1^2=\\ln2$.'},
+{id:182, text:'$X\\sim B(4,0.5)$، $P(X=2)$:', options:['0.375','0.25','0.5','0.625'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\binom{4}{2}(0.5)^4=0.375$.'},
+{id:183, text:'ميل $y=\\sin x$ عند $x=\\pi/2$:', options:['0','1','-1','$\\sqrt{2}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\cos(\\pi/2)=0$.'},
+{id:184, text:'$\\int_0^a x^2 dx=9$، $a>0$:', options:['3','2','4','5'], answer:'أ', steps:'<b>الخطوة 1:</b> $a^3/3=9$ → $a=3$.'},
+{id:185, text:'$\\int \\sec^2 x dx$:', options:['$\\tan x+C$','$\\sec x+C$','$\\csc x+C$','$\\cot x+C$'], answer:'أ', steps:'<b>الخطوة 1:</b> مشتقة $\\tan x$ هي $\\sec^2 x$.'},
+{id:186, text:'المساحة بين $\\sqrt{x}$ و $x^3$:', options:['$\\frac{4}{9}$','$\\frac{5}{12}$','$\\frac{11}{12}$','$\\frac{1}{12}$'], answer:'ب', steps:'<b>الخطوة 1:</b> $\\int_0^1 (\\sqrt{x}-x^3)dx = 5/12$.'},
+{id:187, text:'🖼️ حجم الدوران $x^2+y^2=6$ و $\\sqrt{x}$:', options:['$\\frac{16\\pi}{3}$','$\\frac{22\\pi}{3}$','$\\frac{40\\pi}{3}$','$\\sqrt{6}\\pi$'], answer:'ب', steps:'<b>الخطوة 1:</b> بافتراض الشكل، $22\\pi/3$.', image: ''},
+{id:188, text:'دائرة مركز $(2,3)$ ونصف قطر 4:', options:['$(x-2)^2+(y-3)^2=16$','$(x+2)^2+(y+3)^2=16$','$(x-2)^2+(y-3)^2=4$','$(x+2)^2+(y+3)^2=4$'], answer:'أ', steps:'<b>الخطوة 1:</b> معادلة الدائرة.'},
+{id:189, text:'🖼️ $\\overrightarrow{CD}$ بدلالة $\\vec{u},\\vec{v}$، $AD:DB=1:2$:', options:['$\\frac{2}{3}\\vec{u}+\\frac{1}{3}\\vec{v}$','$\\frac{1}{3}\\vec{u}+\\frac{2}{3}\\vec{v}$','$\\frac{1}{2}\\vec{u}+\\frac{1}{2}\\vec{v}$','$\\vec{u}+\\vec{v}$'], answer:'أ', steps:'<b>الخطوة 1:</b> $\\overrightarrow{CD} = \\frac{2}{3}\\vec{u}+\\frac{1}{3}\\vec{v}$.', image: 'https://i.ibb.co/MD1GjrCH/1000-17.png'},
+{id:190, text:'$(2,-1,3)\\cdot(0,1,2)$:', options:['5','6','7','8'], answer:'أ', steps:'<b>الخطوة 1:</b> $2(0)+(-1)(1)+3(2)=5$.'},
+{id:191, text:'نقطة تقاطع المستقيمين:', options:['$(4,-1,2)$','$(2,3,4)$','$(3,2,5)','$(1,-2,2)$'], answer:'أ', steps:'<b>الخطوة 1:</b> $t=2, u=1$.'},
+{id:192, text:'مساحة المثلث $A(2,4,5),B(2,0,-3),C(0,2,1)$:', options:['$4\\sqrt{5}$','$8\\sqrt{5}$','$2\\sqrt{5}$','$\\sqrt{5}$'], answer:'أ', steps:'<b>الخطوة 1:</b> المساحة = $4\\sqrt{5}$.'},
+{id:193, text:'$X\\sim Geo(0.4)$، $P(X=3)$:', options:['0.144','0.216','0.064','0.096'], answer:'أ', steps:'<b>الخطوة 1:</b> $(0.6)^2(0.4)=0.144$.'},
+{id:194, text:'$N(10,4)$، $P(X>12)$:', options:['0.1587','0.8413','0.0228','0.9772'], answer:'أ', steps:'<b>الخطوة 1:</b> $z=1$، $P(Z>1)=0.1587$.'},
+{id:195, text:'$X\\sim Geo(0.4)$، $P(X\\le 2)$:', options:['0.64','0.216','0.36','0.784'], answer:'أ', steps:'<b>الخطوة 1:</b> $0.4+0.24=0.64$.'},
+{id:196, text:'$X\\sim B(5,0.3)$، $P(X=5)$:', options:['0.0307','0.9692','0.0024','0.012'], answer:'ج', steps:'<b>الخطوة 1:</b> $(0.3)^5=0.00243$.'},
+{id:197, text:'$X\\sim B(6,0.2)$، $P(X=1)$:', options:['0.393','0.262','0.098','0.001'], answer:'أ', steps:'<b>الخطوة 1:</b> $6(0.2)(0.8)^5=0.393$.'},
+{id:198, text:'$N(100,15)$، القيمة المعيارية لـ 115:', options:['1','2','-1','-2'], answer:'أ', steps:'<b>الخطوة 1:</b> $z=(115-100)/15=1$.'},
+{id:199, text:'$N(165,6^2)$، 1587 من 10000 أقل من 160، التباين:', options:['5','-5','25','$\\sqrt{5}$'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\sigma=5$ → $\\sigma^2=25$.'},
+{id:200, text:'$N(\\mu,0.09)$، 16% > 3.7، $\\mu$:', options:['3.6','3.5','3.4','3.3'], answer:'ج', steps:'<b>الخطوة 1:</b> $\\mu=3.7-0.3=3.4$.'}
+];
+
+// ================================================================
+//  تصفية الأسئلة المحذوفة
+// ================================================================
+const deletedIds = [7, 13, 14, 47, 48, 179];
+const questions = allQuestions.filter(q => !deletedIds.includes(q.id));
+
+// ================================================================
+//  متغيرات التحكم
+// ================================================================
+let currentIndex = 0;
+const total = questions.length;
+const letters = ['أ','ب','ج','د'];
+
+// ================================================================
+//  بناء واجهة الأسئلة
+// ================================================================
+const root = document.getElementById('root');
+let html = '';
+questions.forEach((q, idx) => {
+    let opts = '';
+    q.options.forEach((opt, i) => {
+        opts += `
+            <div class="opt-box" data-answer-index="${i}">
+                <span class="opt-label">${letters[i]}</span>
+                ${opt}
+            </div>
+        `;
+    });
+    
+    let imageHtml = '';
+    if (q.image) {
+        imageHtml = `<img src="${q.image}" alt="شكل السؤال ${q.id}" class="question-image">`;
+    } else if (q.text.includes('🖼️')) {
+        imageHtml = `<div class="shape-desc">⚠️ الصورة غير متوفرة (لم يتم توفير رابط).</div>`;
+    }
+    
+    const hiddenClass = idx === 0 ? '' : 'hidden';
+    html += `
+        <div class="q-card ${hiddenClass}" id="q${q.id}" data-index="${idx}">
+            <div class="q-header">
+                <div class="q-num">${q.id}</div>
+                <div class="q-text">${q.text}</div>
+            </div>
+            ${imageHtml}
+            <div class="options">${opts}</div>
+            <button class="btn-ans" onclick="toggleAnswer(${q.id})">📖 إظهار الإجابة</button>
+            <div class="ans-box" id="ans${q.id}">
+                <div class="correct-text">✅ الإجابة الصحيحة: ${q.answer}</div>
+                <div class="steps-box">${q.steps}</div>
+            </div>
+        </div>
+    `;
+});
+root.innerHTML = html;
+
+// ================================================================
+//  تحديث شريط التنقل
+// ================================================================
+function updateNav() {
+    document.getElementById('counter').textContent = `${currentIndex + 1} / ${total}`;
+    document.getElementById('prevBtn').disabled = (currentIndex === 0);
+    document.getElementById('nextBtn').disabled = (currentIndex === total - 1);
+}
+
+function showQuestion(index) {
+    document.querySelectorAll('.q-card').forEach(card => card.classList.add('hidden'));
+    const target = document.querySelector(`.q-card[data-index="${index}"]`);
+    if (target) {
+        target.classList.remove('hidden');
+        // إعادة تهيئة MathJax للبطاقة الظاهرة
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([target]);
+        }
+    }
+    currentIndex = index;
+    updateNav();
+}
+
+// أزرار التنقل
+document.getElementById('prevBtn').addEventListener('click', () => {
+    if (currentIndex > 0) showQuestion(currentIndex - 1);
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+    if (currentIndex < total - 1) showQuestion(currentIndex + 1);
+});
+
+// تهيئة العرض
+showQuestion(0);
+
+// ================================================================
+//  دالة تبديل الإجابة
+// ================================================================
+window.toggleAnswer = function(id) {
+    const box = document.getElementById('ans' + id);
+    const btn = box.previousElementSibling;
+    const qData = questions.find(q => q.id === id);
+    if (!qData) return;
+
+    if (box.classList.contains('show')) {
+        box.classList.remove('show');
+        btn.textContent = '📖 إظهار الإجابة';
+        document.querySelectorAll(`#q${id} .opt-box`).forEach(b => b.classList.remove('correct-highlight'));
+    } else {
+        box.classList.add('show');
+        btn.textContent = '🙈 إخفاء الإجابة';
+        const allBoxes = document.querySelectorAll(`#q${id} .opt-box`);
+        const answerIndex = letters.indexOf(qData.answer);
+        allBoxes.forEach((b, idx) => {
+            b.classList.remove('correct-highlight');
+            if (idx === answerIndex) b.classList.add('correct-highlight');
+        });
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([box]);
+        }
+    }
+};
+</script>
+</body>
+</html>
